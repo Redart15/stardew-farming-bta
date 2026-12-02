@@ -1,10 +1,9 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.item;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import luke.stardew.items.StardewItems;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.data.tag.Tag;
@@ -30,7 +29,7 @@ public abstract class ItemToolHoeMixin extends ItemTool {
     @Definition(id = "FARMLAND_DIRT", field = "Lnet/minecraft/core/block/Blocks;FARMLAND_DIRT:Lnet/minecraft/core/block/Block;")
     @Expression("?.setBlockTypeDataNotify(?, FARMLAND_DIRT, ?)")
     @WrapOperation(method = "till", at = @At("MIXINEXTRAS:EXPRESSION"))
-    public boolean onUseOnBlock(World instance, @NotNull TilePosc tilePos, @NotNull Block<?> block, int data, Operation<Boolean> original) {
+    private boolean onUseOnBlock(World instance, @NotNull TilePosc tilePos, @NotNull Block<?> block, int data, Operation<Boolean> original) {
         if (instance.rand.nextInt(10) == 0) {
             instance.dropItem(tilePos.up(new TilePos()), new ItemStack(StardewItems.WORM, instance.rand.nextInt(2) + 2) );
         }

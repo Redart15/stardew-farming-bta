@@ -59,7 +59,7 @@ public abstract class EntityBobberMixin extends Entity implements IEntityBobberM
     @Definition(id = "TOOL_FISHINGROD", field = "Lnet/minecraft/core/item/Items;TOOL_FISHINGROD:Lnet/minecraft/core/item/Item;")
     @Expression("?.getItem() != TOOL_FISHINGROD")
     @ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
-    boolean isHoldingFishingRod(boolean original, @Local(name = "heldPlayerItem") ItemStack heldPlayerItem) {
+    private boolean isHoldingFishingRod(boolean original, @Local(name = "heldPlayerItem") ItemStack heldPlayerItem) {
         return original && !(heldPlayerItem.getItem() instanceof ItemToolFishingRodTiered);
     }
 
@@ -71,7 +71,7 @@ public abstract class EntityBobberMixin extends Entity implements IEntityBobberM
     @Definition(id = "nextInt", method = "Ljava/util/Random;nextInt(I)I")
     @Expression("?.nextInt(catchRate)")
     @ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
-    int modifyCatchRate(int catchRate) {
+    private int modifyCatchRate(int catchRate) {
         int materialRate = 0;
         int baitRate = 0;
 
@@ -99,7 +99,7 @@ public abstract class EntityBobberMixin extends Entity implements IEntityBobberM
     @Definition(id = "isAABBInMaterial", method = "Lnet/minecraft/core/world/World;isAABBInMaterial(Lorg/joml/primitives/AABBdc;Lnet/minecraft/core/block/material/Material;)Z")
     @Expression("?.isAABBInMaterial(?, ?)")
     @ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
-    boolean isInliquid(boolean original, @Local(name = "aabb") AABBdc aabb) {
+    private boolean isInliquid(boolean original, @Local(name = "aabb") AABBdc aabb) {
         return this.world.getIsAnyLiquid(aabb);
     }
 
@@ -112,7 +112,7 @@ public abstract class EntityBobberMixin extends Entity implements IEntityBobberM
     @Definition(id = "EntityItem", type = EntityItem.class)
     @Expression("new EntityItem(?, ?, ?, ?, ?)")
     @ModifyExpressionValue(method = "yoink", at = @At("MIXINEXTRAS:EXPRESSION"))
-    EntityItem filletOFish(EntityItem original) {
+    private EntityItem filletOFish(EntityItem original) {
         ItemStack fish = new ItemStack(getCatchableFish());
 
         if (this.isInLava()) {
@@ -123,7 +123,7 @@ public abstract class EntityBobberMixin extends Entity implements IEntityBobberM
     }
 
     @Unique
-    public Item getCatchableFish() {
+    private Item getCatchableFish() {
         Season season = world.getSeasonManager().getCurrentSeason();
         Weather weather = world.getWeatherManager().getCurrentWeather();
         Item[] treasuresLowValue = {Items.OLIVINE, Items.QUARTZ, Items.DUST_REDSTONE, Items.COAL};

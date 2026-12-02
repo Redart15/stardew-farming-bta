@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.achievements;
 
 import net.minecraft.core.achievement.Achievements;
 import net.minecraft.core.entity.player.Player;
@@ -17,7 +17,7 @@ public abstract class SlotFurnaceMixin {
     private Player thePlayer;
 
     @Inject(method = "onTake", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/item/ItemStack;onCrafting(Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;)V", shift = At.Shift.AFTER))
-    public void addCraftingAchievements(ItemStack itemstack, CallbackInfo ci) {
+    private void addCraftingAchievements(ItemStack itemstack, CallbackInfo ci) {
         if (itemstack.itemID == Items.FOOD_BREAD.id) {
             thePlayer.addStat(Achievements.MAKE_BREAD, 1);
         }

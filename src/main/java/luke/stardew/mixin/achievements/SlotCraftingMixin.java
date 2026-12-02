@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.achievements;
 
 import luke.stardew.achievements.StardewAchievements;
 import luke.stardew.blocks.StardewBlocks;
@@ -17,7 +17,7 @@ public abstract class SlotCraftingMixin {
     private Player thePlayer;
 
     @Inject(method = "onTake", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/item/ItemStack;onCrafting(Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;)V", shift = At.Shift.AFTER))
-    public void addCraftingAchievements(ItemStack itemStack, CallbackInfo ci) {
+    private void addCraftingAchievements(ItemStack itemStack, CallbackInfo ci) {
         if (itemStack.itemID == StardewBlocks.SAPLING_APPLE_GOLDEN.id()) {
             thePlayer.addStat(StardewAchievements.GAPPLE, 1);
         }

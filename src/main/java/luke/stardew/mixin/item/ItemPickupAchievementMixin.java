@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.item;
 
 import luke.stardew.achievements.StardewAchievements;
 import luke.stardew.blocks.StardewBlocks;
@@ -22,7 +22,7 @@ public abstract class ItemPickupAchievementMixin {
     public ItemStack item;
 
     @Inject(method = "playerTouch", at = @At("TAIL"))
-    public void playerTouch(Player player, CallbackInfo ci) {
+    private void playerTouch(Player player, CallbackInfo ci) {
 
         String pickUpKey = StatList.STAT_PICKED_UP;
 

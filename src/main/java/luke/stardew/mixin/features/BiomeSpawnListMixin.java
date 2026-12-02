@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.features;
 
 import luke.stardew.entities.duck.MobDuck;
 import luke.stardew.entities.goat.MobGoat;
@@ -18,7 +18,7 @@ public class BiomeSpawnListMixin {
     protected List<SpawnListEntry> spawnableCreatureList;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    public void injectMethod(String key, CallbackInfo ci) {
+    private void injectMethod(String key, CallbackInfo ci) {
         this.spawnableCreatureList.add(new SpawnListEntry(MobDuck.class, 51));
         this.spawnableCreatureList.add(new SpawnListEntry(MobGoat.class, 51));
     }

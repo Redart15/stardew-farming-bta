@@ -1,8 +1,7 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.render;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import luke.stardew.items.StardewItems;
 import net.minecraft.client.render.entity.MobRendererBiped;
 import net.minecraft.client.render.entity.MobRendererBipedArmored;
@@ -15,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
-import org.spongepowered.asm.mixin.injection.At;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 
 @Mixin(MobRendererBipedArmored.class)
@@ -26,7 +24,7 @@ public abstract class RenderWormArmorMixin<T extends Mob & IArmorWearing<HumanAr
 
 
     @WrapMethod(method = "getAndSetupModelForLayer")
-    public @Nullable StaticEntityModel renderWorms(@NotNull T entity, float brightness, float partialTick, int layer, Operation<StaticEntityModel> original) {
+    private @Nullable StaticEntityModel renderWorms(@NotNull T entity, float brightness, float partialTick, int layer, Operation<StaticEntityModel> original) {
         if (layer == 3 && this.bindTextures(entity)) {
             return this.setupAnimations(entity, this.getModel("armor.leggings"), partialTick, layer);
         }

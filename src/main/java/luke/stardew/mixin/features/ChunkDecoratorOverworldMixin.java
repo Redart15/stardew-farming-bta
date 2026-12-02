@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.features;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import luke.stardew.world.WorldFeatureBush;
@@ -24,7 +24,7 @@ public abstract class ChunkDecoratorOverworldMixin {
     private World world;
 
     @Inject(method = "decorate", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextInt(I)I", ordinal = 104))
-    public void stardewDecorations(Chunk chunk, CallbackInfo ci, @Local(name = "rand") Random rand, @Local(name = "x") int x, @Local(name = "z") int z) {
+    private void stardewDecorations(Chunk chunk, CallbackInfo ci, @Local(name = "rand") Random rand, @Local(name = "x") int x, @Local(name = "z") int z) {
         var pos = new TilePos(x + rand.nextInt(16) + 8, this.world.getHeightValue(x, z), z + rand.nextInt(16) + 8);
 
         if (rand.nextInt(64) == 0)

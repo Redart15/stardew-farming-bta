@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.loot;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -29,7 +29,7 @@ public abstract class WorldFeatureLabyrinthMixin {
     boolean isHot = false;
 
     @Inject(method = "place", at = @At("HEAD"))
-    public void generate(World world, Random random, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+    private void generate(World world, Random random, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         Biome biome = world.getBlockBiome(new TilePos(x, y, z));
         if (biome == Biomes.OVERWORLD_DESERT || biome == Biomes.OVERWORLD_OUTBACK || biome == Biomes.OVERWORLD_OUTBACK_GRASSY) {
             this.isHot = true;
@@ -37,7 +37,7 @@ public abstract class WorldFeatureLabyrinthMixin {
     }
 
     @Inject(method = "pickCheckLootItem", at = @At("HEAD"), cancellable = true)
-    public void pickCheckLootItem(Random random, CallbackInfoReturnable<ItemStack> cir) {
+    private void pickCheckLootItem(Random random, CallbackInfoReturnable<ItemStack> cir) {
         if (random.nextInt(16) == 0 && random.nextInt(10) == 0) {
             cir.setReturnValue(new ItemStack(StardewBlocks.SAPLING_APPLE, random.nextInt(1) + 1));
         }
@@ -47,7 +47,7 @@ public abstract class WorldFeatureLabyrinthMixin {
     @Definition(id = "WeightedRandomBag", type = WeightedRandomBag.class)
     @Expression("this.chestLoot = new WeightedRandomBag()")
     @Inject(method = "place", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
-    public void addTreasure(World world, Random random, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+    private void addTreasure(World world, Random random, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         if (isHot) {
             this.chestLoot.addEntry(new WeightedRandomLootObject(new ItemStack(StardewItems.ARMOR_CAN_OF_WORMS_GOLDEN), 1), 50.0F);
         }

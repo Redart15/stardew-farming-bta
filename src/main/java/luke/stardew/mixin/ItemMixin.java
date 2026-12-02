@@ -27,7 +27,7 @@ import java.util.Random;
 public abstract class ItemMixin {
 
     @Inject(method = "onUseOnBlock", at = @At(value = "HEAD"))
-    public void addStickFunctionality(ItemStack selfStack, World world, Player player, TilePosc blockPos, Side side, double xHit, double yHit, CallbackInfoReturnable<Boolean> cir) {
+    private void addStickFunctionality(ItemStack selfStack, World world, Player player, TilePosc blockPos, Side side, double xHit, double yHit, CallbackInfoReturnable<Boolean> cir) {
         if (
             player.getCurrentEquippedItem().itemID == Items.STICK.id
             && world.getBlockType(blockPos) == Blocks.FARMLAND_DIRT
@@ -42,7 +42,7 @@ public abstract class ItemMixin {
     }
 
     @Inject(method = "onUseByActivator(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/block/entity/TileEntityActivator;Ljava/util/Random;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Direction;DDD)V", at = @At(value = "HEAD"))
-    public void addSugarToBeehive(ItemStack selfStack, World world, TileEntityActivator activator, Random random, TilePosc blockPos, Direction direction, double offX, double offY, double offZ, CallbackInfo ci) {
+    private void addSugarToBeehive(ItemStack selfStack, World world, TileEntityActivator activator, Random random, TilePosc blockPos, Direction direction, double offX, double offY, double offZ, CallbackInfo ci) {
         if (world.getSeasonManager().getCurrentSeason() == Seasons.OVERWORLD_WINTER) {
             return;
         }

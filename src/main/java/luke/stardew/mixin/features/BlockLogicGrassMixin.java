@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.features;
 
 import luke.stardew.blocks.StardewBlocks;
 import net.minecraft.core.block.Block;

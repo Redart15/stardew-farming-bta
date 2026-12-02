@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.loot;
 
 import luke.stardew.blocks.StardewBlocks;
 import net.minecraft.core.WeightedRandomBag;
@@ -16,7 +16,7 @@ public abstract class WorldFeatureDungeonMixin {
     public WeightedRandomBag<WeightedRandomLootObject> chestLoot;
 
     @Inject(method = "<init>", at = @At(value = "TAIL"))
-    public void addLoot(CallbackInfo ci) {
+    private void addLoot(CallbackInfo ci) {
         this.chestLoot.addEntry(new WeightedRandomLootObject(StardewBlocks.SAPLING_APPLE.getDefaultStack()), 50);
     }
 }

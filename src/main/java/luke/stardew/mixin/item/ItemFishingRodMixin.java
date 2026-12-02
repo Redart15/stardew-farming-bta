@@ -1,4 +1,4 @@
-package luke.stardew.mixin;
+package luke.stardew.mixin.item;
 
 import luke.stardew.interfaces.IEntityBobberMixin;
 import luke.stardew.items.StardewItems;
@@ -23,7 +23,7 @@ public abstract class ItemFishingRodMixin extends Item {
     }
 
     @Inject(method = "onUse", at = @At(value = "TAIL"))
-    public void addBaitFunctions(ItemStack selfStack, World world, Player player, CallbackInfoReturnable<ItemStack> cir) {
+    private void addBaitFunctions(ItemStack selfStack, World world, Player player, CallbackInfoReturnable<ItemStack> cir) {
         if (player.bobberEntity != null) {
             ItemStack canSlot = player.getItemInArmorSlot(HumanArmorShape.LEGS);
 
