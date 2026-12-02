@@ -58,7 +58,7 @@ public class StardewModels {
         dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BLUEBERRY, "stardew:block/crops/blueberry", 5));
         dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CARROT, "stardew:block/crops/carrot", 3));
         dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_TOMATO, "stardew:block/crops/tomato", 6));
-        dispatcher.addDispatch( new BlockModelGenericProgressive<>(StardewBlocks.CROPS_POTATO, "stardew:block/crops/potato", 5));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_POTATO, "stardew:block/crops/potato", 5));
         dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CRANBERRIES, "stardew:block/crops/cranberry", 4));
         dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_PINEAPPLE, "stardew:block/crops/pineapple", 5));
 
