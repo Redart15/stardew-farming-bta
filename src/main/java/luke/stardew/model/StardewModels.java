@@ -24,13 +24,20 @@ import net.minecraft.core.util.helper.Side;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import static luke.stardew.model.StardewModels.MODEL_TYPE.*;
+
 @Environment(EnvType.CLIENT)
 public class StardewModels {
+
+    public enum MODEL_TYPE {
+        CROSS, HASH, PLUS
+    }
 
     private StardewModels() {
     }
 
     public static void initBlockModels(BlockModelDispatcher dispatcher) {
+
         dispatcher.addDispatch(new BlockModelGenericAxis<>(StardewBlocks.LOG_APPLE, BlockModelDispatcher.loadDataModel("stardew:block/log/apple")));
         dispatcher.addDispatch(new BlockModelGenericAxis<>(StardewBlocks.LOG_APPLE_GOLDEN, BlockModelDispatcher.loadDataModel("stardew:block/log/apple_golden")));
 
@@ -54,22 +61,22 @@ public class StardewModels {
             .setTex("stardew:block/thatch/top", Side.TOP, Side.BOTTOM));
 
         // short crops
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_STRAWBERRY, "stardew:block/crops/strawberry", 4));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BLUEBERRY, "stardew:block/crops/blueberry", 5));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CARROT, "stardew:block/crops/carrot", 3));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_TOMATO, "stardew:block/crops/tomato", 6));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_POTATO, "stardew:block/crops/potato", 5));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CRANBERRIES, "stardew:block/crops/cranberry", 4));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_PINEAPPLE, "stardew:block/crops/pineapple", 5));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_STRAWBERRY, getCropModelPath("strawberry", HASH), 4));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BLUEBERRY, getCropModelPath("blueberry", CROSS), 5));
+        dispatcher.addDispatch(new BlockModelGenericQuadCrop<>(StardewBlocks.CROPS_CARROT, getCropModelPath("carrot", PLUS), 3));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_TOMATO, getCropModelPath("tomato", CROSS), 6));
+        dispatcher.addDispatch(new BlockModelGenericQuadCrop<>(StardewBlocks.CROPS_POTATO, getCropModelPath("potato", PLUS), 5));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CRANBERRIES, getCropModelPath("cranberry", CROSS), 4));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_PINEAPPLE, getCropModelPath("pineapple", CROSS), 5));
 
 
         // tall crops
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_GRAPE_BOTTOM, "stardew:block/crops/grape_bottom", 6));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_GRAPE_TOP, "stardew:block/crops/grape_top", 3));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CORN_BOTTOM, "stardew:block/crops/corn_bottom", 7));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CORN_TOP, "stardew:block/crops/corn_top", 4));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BEANS_BOTTOM, "stardew:block/crops/beans_bottom", 7));
-        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BEANS_TOP, "stardew:block/crops/beans_top", 3));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_GRAPE_BOTTOM, getCropModelPath("grape_bottom", HASH), 6));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_GRAPE_TOP, getCropModelPath("grape_top", HASH), 3));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CORN_BOTTOM, getCropModelPath("corn_bottom", CROSS), 7));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_CORN_TOP, getCropModelPath("corn_top", CROSS), 4));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BEANS_BOTTOM, getCropModelPath("beans_bottom", HASH), 7));
+        dispatcher.addDispatch(new BlockModelGenericProgressive<>(StardewBlocks.CROPS_BEANS_TOP, getCropModelPath("beans_top", HASH), 3));
 
         dispatcher.addDispatch(new BlockModelCropPumplike<>(StardewBlocks.CROPS_WATERMELON, "stardew:block/crops/watermelon", 5));
         dispatcher.addDispatch(new BlockModelCropPumplike<>(StardewBlocks.CROPS_CAULIFLOWER, "stardew:block/crops/cauliflower", 5));
@@ -97,6 +104,10 @@ public class StardewModels {
 
         dispatcher.addDispatch(new BlockModelGenericFullyRotatable<>(StardewBlocks.WATERMELON, BlockModelDispatcher.loadDataModel("stardew:block/watermelon").asModel()));
         dispatcher.addDispatch(new BlockModelGenericFullyRotatable<>(StardewBlocks.CAULIFLOWER, BlockModelDispatcher.loadDataModel("stardew:block/cauliflower").asModel()));
+    }
+
+    private static @NotNull String getCropModelPath(String oldPath, MODEL_TYPE type) {
+        return "stardew:block/crops/" + oldPath + "/" + type.name();
     }
 
     public static void initItemModels(ItemModelDispatcher dispatcher) {

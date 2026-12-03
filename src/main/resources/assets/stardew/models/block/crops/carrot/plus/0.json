@@ -1,0 +1,6 @@
+{
+  "parent": "stardew:block/plus",
+  "textures": {
+    "plus": "stardew:block/crops_carrot/stage0"
+  }
+}

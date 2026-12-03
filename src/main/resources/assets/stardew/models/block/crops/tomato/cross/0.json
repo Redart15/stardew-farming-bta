@@ -1,0 +1,8 @@
+
+{
+    "parent": "minecraft:block/cross",
+
+    "textures": {
+        "cross": "stardew:block/crops_tomato/stage0"
+    }
+}
