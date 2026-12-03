@@ -105,9 +105,9 @@ public class StardewRecipes {
             .addInput(new ItemStack(StardewItems.CRANBERRIES, 1))
             .create("cranberries_to_cranberries_seeds", new ItemStack(StardewItems.SEEDS_CRANBERRIES, 1));
 
-        RecipeBuilder.Shapeless(MOD_ID)
-            .addInput(new ItemStack(StardewItems.POTATO, 1))
-            .create("potato_to_potato_seeds", new ItemStack(StardewItems.SEEDS_POTATO, 1));
+//        RecipeBuilder.Shapeless(MOD_ID)
+//            .addInput(new ItemStack(StardewItems.POTATO, 1))
+//            .create("potato_to_potato_seeds", new ItemStack(StardewItems.SEEDS_POTATO, 1));
 
         RecipeBuilder.Shapeless(MOD_ID)
             .addInput(new ItemStack(StardewItems.TOMATO, 1))
@@ -117,9 +117,9 @@ public class StardewRecipes {
             .addInput(new ItemStack(StardewItems.PINEAPPLE, 1))
             .create("pineapple_to_pineapple_seeds", new ItemStack(StardewItems.SEEDS_PINEAPPLE, 1));
 
-        RecipeBuilder.Shapeless(MOD_ID)
-            .addInput(new ItemStack(StardewItems.CARROT, 1))
-            .create("carrot_to_carrot_seeds", new ItemStack(StardewItems.SEEDS_CARROT, 1));
+//        RecipeBuilder.Shapeless(MOD_ID)
+//            .addInput(new ItemStack(StardewItems.CARROT, 1))
+//            .create("carrot_to_carrot_seeds", new ItemStack(StardewItems.SEEDS_CARROT, 1));
 
 
         RecipeBuilder.Shapeless(MOD_ID)

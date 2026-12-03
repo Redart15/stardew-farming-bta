@@ -342,8 +342,7 @@ public final class StardewBlocks {
     private static void spingGrowth() {
         //Spring Crops
         StardewBlocks.<BlockLogicCropBase>getLogicAs(CROPS_CARROT)
-            .withCrop(StardewItems.CARROT, new WeightedRange(1, 4, 100f, 60f, 30f, 10f))
-            .withSeed(StardewItems.SEEDS_CARROT, 2, 2)
+            .withCrop(StardewItems.CARROT, new WeightedRange(1, 4, 20f, 14f, 11f, 10f))
             .withGrowth(2)
             .withProperSeason(Seasons.OVERWORLD_SPRING)
             .notFertilized()
@@ -376,8 +375,7 @@ public final class StardewBlocks {
             .notFertilized();
 
         StardewBlocks.<BlockLogicCropBase>getLogicAs(CROPS_POTATO)
-            .withCrop(StardewItems.POTATO, new WeightedRange(1, 8, 100f, 100f, 80f, 60f, 36f, 18f, 7.2f, 1.44f))
-            .withSeed(StardewItems.SEEDS_POTATO, 2, 2)
+            .withCrop(StardewItems.POTATO, new WeightedRange(1, 8, 94f, 29f, 15f, 10f, 7f, 5f, 4f, 3f))
             .withGrowth(4)
             .withProperSeason(Seasons.OVERWORLD_SUMMER)
             .notFertilized()

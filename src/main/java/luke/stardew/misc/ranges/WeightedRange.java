@@ -32,7 +32,7 @@ public class WeightedRange extends Range {
         for(int i = 0; i < weights.length; i++){
             double weight = weights[i];
             if(weight >= value){
-                return i;
+                return i +  this.min;
             }
         }
         return weights.length;

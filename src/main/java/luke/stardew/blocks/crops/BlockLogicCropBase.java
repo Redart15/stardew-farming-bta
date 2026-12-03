@@ -32,7 +32,7 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     private float fertilizedRate;
     protected int maxGrowth;
     private boolean canFertilize;
-    private Item seedItem = Items.SEEDS_WHEAT;
+    private Item seedItem = null;
     private Item cropItem;
     private Range seedRange = NormalRange.EMPTY;
     private Range cropRange = NormalRange.ONE;
@@ -53,7 +53,7 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
         this.setBlockBounds(0, 0.0F, 0, 1, 0.25F, 1);
     }
 
-    public BlockLogicCropBase setSeedItem(Item seedItem){
+    public BlockLogicCropBase setSeedItem(Item seedItem) {
         this.seedItem = seedItem;
         return this;
     }
@@ -136,13 +136,10 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     public void updateTick(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Random rand, boolean isRandomTick) {
         this.checkUp(world, tilePos, rand);
         Season current = world.getSeasonManager().getCurrentSeason();
-
         if (world.getBlockLightValue(tilePos.up(new TilePos())) >= 9 && season.contains(current)) {
             int meta = world.getBlockData(tilePos);
-
             if (meta < this.maxGrowth) {
                 float growthRate = this.getGrowthRate(world, tilePos);
-
                 if (rand.nextInt((int) (100.0F / growthRate)) == 0) {
                     this.onGrowth(world, tilePos, meta + 1);
                 }
@@ -153,7 +150,13 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
 
     protected final void checkUp(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Random rand) {
         this.checkAlive(world, tilePos);
-        if (this.killedByWeather && world.getGameRuleValue(GameRules.DO_SEASONAL_GROWTH) && world.getSeasonManager().getCurrentSeason() != null && !isPermanent(world.getBlockData(tilePos)) && world.getSeasonManager().getCurrentSeason().killFlowers && rand.nextInt(256) == 0) {
+        if (
+            this.killedByWeather && world.getGameRuleValue(GameRules.DO_SEASONAL_GROWTH)
+                && world.getSeasonManager().getCurrentSeason() != null
+                && !isPermanent(world.getBlockData(tilePos))
+                && world.getSeasonManager().getCurrentSeason().killFlowers
+                && rand.nextInt(256) == 0
+        ) {
             world.setBlockTypeNotify(tilePos, Blocks.AIR);
         }
     }
@@ -180,16 +183,13 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     }
 
 
-
     @Override
     public void onActivatorInteracted(@NotNull World world, @NotNull TilePosc tilePos, @NotNull TileEntityActivator activator, @NotNull Direction direction) {
         if (this.canHarvest) {
             int meta = world.getBlockData(tilePos);
             if (meta >= this.maxGrowth) {
-
                 if (this.resetMeta < 0) onHarvest(world, tilePos, meta);
                 else onGrowth(world, tilePos, this.resetMeta);
-
                 world.playSoundEffect(null, SoundCategory.WORLD_SOUNDS, tilePos.x() + 0.5, tilePos.y() + 0.5, tilePos.z() + 0.5, "random.pop", 0.3F, 1.0f);
                 if (!world.isClientSide && this.cropItem != null) {
                     world.dropItem(tilePos, new ItemStack(this.cropItem, this.cropRange.get(world.rand)));
@@ -202,7 +202,6 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     @Override
     public boolean onInteracted(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Player player, @Nullable Side side, double xHit, double yHit) {
         if (!this.canHarvest) return false;
-
         int meta = world.getBlockData(tilePos);
         if (meta >= this.maxGrowth) {
             if (this.resetMeta < 0) {
@@ -210,7 +209,6 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
             } else {
                 onGrowth(world, tilePos, this.resetMeta);
             }
-
             world.playSoundEffect(player, SoundCategory.WORLD_SOUNDS, tilePos.x() + 0.5, tilePos.y() + 0.5, tilePos.z() + 0.5, "random.pop", 0.3F, 1.0f);
             if (!world.isClientSide && this.cropItem != null)
                 world.dropItem(tilePos, new ItemStack(this.cropItem, this.cropRange.get(world.rand)));
@@ -237,18 +235,14 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     @Override
     public float getGrowthRate(World world, TilePosc tilePos) {
         float growthRate = 1.0F;
-
         TilePos[] offsets = new TilePos[8];
-
         for (int i = 0; i < 4; i++) {
             offsets[i] = new TilePos(tilePos).add(Direction.horizontal[i]);
         }
-
         offsets[4] = new TilePos(tilePos).add(Direction.NORTH).add(Direction.EAST);
         offsets[5] = new TilePos(tilePos).add(Direction.NORTH).add(Direction.WEST);
         offsets[6] = new TilePos(tilePos).add(Direction.SOUTH).add(Direction.EAST);
         offsets[7] = new TilePos(tilePos).add(Direction.NORTH).add(Direction.WEST);
-
         for (TilePos offset : offsets) {
             var pos = offset.down(new TilePos());
 
@@ -264,25 +258,20 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
 
             growthRate += growthRateModifier;
         }
-
         for (TilePos offset : offsets) {
             if (world.getBlockType(offset) == this.block) {
                 growthRate /= 2.0f;
                 break;
             }
         }
-
         if (this.canFertilize) {
             boolean isFertilized = BlockLogicFarmland.isFertilized(world.getBlockData(tilePos.down(new TilePos())));
             if (isFertilized) growthRate *= this.fertilizedRate;
-        }
-
-        else {
+        } else {
             if (world.getSeasonManager().getCurrentSeason() != null) {
                 growthRate *= world.getSeasonManager().getCurrentSeason().cropGrowthFactor;
             }
         }
-
         return growthRate;
     }
 
@@ -294,26 +283,20 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     @Override
     public List<ItemStack> getHarvestResult(World world, EnumDropCause dropCause, TilePosc tilePos, int meta, TileEntity tile) {
         List<ItemStack> drops = new ArrayList<>();
-
         if (dropCause == EnumDropCause.PICK_BLOCK) {
             if (this.seedItem != null) {
                 drops.add(new ItemStack(this.seedItem, 1));
-            }
-
-            else {
+            } else {
                 ItemStack stack = new ItemStack(Items.SEEDS_WHEAT, 1);
                 drops.add(stack);
                 stack.setCustomName("If you somehow got this item, this is a bug [" + this.namespaceId() + "]");
             }
-
             return drops;
         }
 
         if (meta < maxGrowth) {
             if (this.seedItem != null) drops.add(new ItemStack(this.seedItem));
-        }
-
-        else {
+        } else {
             if (this.seedItem != null) drops.add(new ItemStack(this.seedItem, this.seedRange.get(world.rand)));
             if (this.cropItem != null) drops.add(new ItemStack(this.cropItem, this.cropRange.get(world.rand)));
         }

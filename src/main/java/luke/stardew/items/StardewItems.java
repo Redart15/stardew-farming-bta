@@ -149,7 +149,7 @@ public class StardewItems {
 
         CARROT = new ItemBuilder(MOD_ID)
             .setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.FOOD))
-            .build(new ItemFood("food.carrot", itemNSID("food_carrot"), itemID("CARROT"), 2, 8, false, 8));
+            .build(new ItemEatableSeeds("food.carrot", itemNSID("food_carrot"), itemID("CARROT"), StardewBlocks.CROPS_CARROT, 2, 8, 8));
 
         SEEDS_BLUEBERRY = seeds
             .build(new ItemSeeds("seeds.blueberry", itemNSID("seeds_blueberry"), itemID("SEEDS_BLUEBERRY"), StardewBlocks.CROPS_BLUEBERRY));
@@ -179,7 +179,7 @@ public class StardewItems {
 
         POTATO = new ItemBuilder(MOD_ID)
             .setCreativeInventoryPlacement(new CreativeInventoryPlacement.Category(CreativeInventoryCategory.FOOD))
-            .build(new ItemFood("food.potato", itemNSID("food_potato"), itemID("POTATO"), 1, 8, false, 8));
+            .build(new ItemEatableSeeds("food.potato", itemNSID("food_potato"), itemID("POTATO"), StardewBlocks.CROPS_POTATO, 1, 8, 8));
 
         SEEDS_STRAWBERRY = seeds
             .build(new ItemSeeds("seeds.strawberry", itemNSID("seeds_strawberry"), itemID("SEEDS_STRAWBERRY"), StardewBlocks.CROPS_STRAWBERRY));
