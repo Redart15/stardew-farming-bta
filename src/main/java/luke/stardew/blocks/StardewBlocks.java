@@ -3,6 +3,7 @@ package luke.stardew.blocks;
 import luke.stardew.StardewTags;
 import luke.stardew.blocks.crops.*;
 import luke.stardew.items.StardewItems;
+import luke.stardew.misc.ranges.WeightedRange;
 import net.minecraft.core.block.*;
 import net.minecraft.core.block.material.Materials;
 import net.minecraft.core.block.tag.BlockTags;
@@ -341,7 +342,7 @@ public final class StardewBlocks {
     private static void spingGrowth() {
         //Spring Crops
         StardewBlocks.<BlockLogicCropBase>getLogicAs(CROPS_CARROT)
-            .withCrop(StardewItems.CARROT)
+            .withCrop(StardewItems.CARROT, new WeightedRange(1, 4, 100f, 60f, 30f, 10f))
             .withSeed(StardewItems.SEEDS_CARROT, 2, 2)
             .withGrowth(2)
             .withProperSeason(Seasons.OVERWORLD_SPRING)
@@ -375,7 +376,7 @@ public final class StardewBlocks {
             .notFertilized();
 
         StardewBlocks.<BlockLogicCropBase>getLogicAs(CROPS_POTATO)
-            .withCrop(StardewItems.POTATO)
+            .withCrop(StardewItems.POTATO, new WeightedRange(1, 8, 100f, 100f, 80f, 60f, 36f, 18f, 7.2f, 1.44f))
             .withSeed(StardewItems.SEEDS_POTATO, 2, 2)
             .withGrowth(4)
             .withProperSeason(Seasons.OVERWORLD_SUMMER)

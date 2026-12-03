@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import org.useless.dragonfly.models.block.StaticBlockModel;
 
 public class BlockModelGenericQuadCrop<T extends BlockLogic> extends BlockModelGenericProgressive<T> {
-    private static final double JITTER = 2.0 / 16.0; // total range, so +-1 pixel
+    private static final double JITTER = 4.0 / 16.0; // total range, so +-1 pixel
 
     public BlockModelGenericQuadCrop(@NotNull Block<T> block, @NotNull String dataModelPath, int amount) {
         super(block, dataModelPath, amount);
@@ -30,7 +30,7 @@ public class BlockModelGenericQuadCrop<T extends BlockLogic> extends BlockModelG
             double baseZ = (i & 2) == 0 ? -0.25 : 0.25;
             double xd = baseX + ((bits & 15L) / 15.0 - 0.5) * JITTER + nudge;
             double zd = baseZ + (((bits >> 4) & 15L) / 15.0 - 0.5) * JITTER + nudge;
-            rendered |= model.renderAttached(this, tessellator, worldSource, tilePos, 0, 0, 0, xd, 0.0, zd, false, cullFaces, overrideTexture);
+            rendered |= model.renderAttached(this, tessellator, worldSource, tilePos, 0, 0, 0, xd, -1F/ 16F, zd, false, cullFaces, overrideTexture);
         }
         return rendered;
     }

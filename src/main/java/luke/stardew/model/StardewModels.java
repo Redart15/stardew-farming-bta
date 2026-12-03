@@ -100,7 +100,7 @@ public class StardewModels {
         dispatcher.addDispatch(new BlockModelCandle<>(StardewBlocks.CANDLE));
         dispatcher.addDispatch(new BlockModelCandle<>(StardewBlocks.CANDLE_ACTIVE));
 
-        dispatcher.addDispatch(new BlockModelGenericFullyRotatable<>(StardewBlocks.PLANT_STAKE, BlockModelDispatcher.loadDataModel("stardew:block/plant_stake").asModel()));
+        dispatcher.addDispatch(new BlockModelStick<>(StardewBlocks.PLANT_STAKE, BlockModelDispatcher.loadDataModel("stardew:block/plant_stake").asModel()));
 
         dispatcher.addDispatch(new BlockModelGenericFullyRotatable<>(StardewBlocks.WATERMELON, BlockModelDispatcher.loadDataModel("stardew:block/watermelon").asModel()));
         dispatcher.addDispatch(new BlockModelGenericFullyRotatable<>(StardewBlocks.CAULIFLOWER, BlockModelDispatcher.loadDataModel("stardew:block/cauliflower").asModel()));

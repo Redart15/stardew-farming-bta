@@ -1,6 +1,7 @@
 package luke.stardew.blocks.crops;
 
-import luke.stardew.misc.Range;
+import luke.stardew.misc.ranges.NormalRange;
+import luke.stardew.misc.ranges.Range;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogicFarmland;
 import net.minecraft.core.block.BlockLogicFlower;
@@ -33,8 +34,8 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     private boolean canFertilize;
     private Item seedItem = Items.SEEDS_WHEAT;
     private Item cropItem;
-    private Range seedRange = Range.EMPTY;
-    private Range cropRange = Range.ONE;
+    private Range seedRange = NormalRange.EMPTY;
+    private Range cropRange = NormalRange.ONE;
     private int resetMeta = -1;
     protected Set<Season> season = new HashSet<>();
     private Block<?> growsInto;
@@ -64,19 +65,31 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
 
     public BlockLogicCropBase withSeed(Item seedItem, int seedMin, int seedMax) {
         this.seedItem = seedItem;
-        this.seedRange = new Range(seedMin, seedMax);
+        this.seedRange = new NormalRange(seedMin, seedMax);
+        return this;
+    }
+
+    public BlockLogicCropBase withSeed(Item seedItem, Range range) {
+        this.seedItem = seedItem;
+        this.seedRange = range;
         return this;
     }
 
     public BlockLogicCropBase withCrop(Item cropItem, int cropMin, int cropMax) {
         this.cropItem = cropItem;
-        this.cropRange = new Range(cropMin, cropMax);
+        this.cropRange = new NormalRange(cropMin, cropMax);
         return this;
     }
 
     public BlockLogicCropBase withCrop(Item cropItem) {
         this.cropItem = cropItem;
-        this.cropRange = Range.ONE;
+        this.cropRange = NormalRange.ONE;
+        return this;
+    }
+
+    public BlockLogicCropBase withCrop(Item cropItem, Range range) {
+        this.cropItem = cropItem;
+        this.cropRange = range;
         return this;
     }
 
