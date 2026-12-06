@@ -41,8 +41,8 @@ public class StardewModels {
         dispatcher.addDispatch(new BlockModelGenericAxis<>(StardewBlocks.LOG_APPLE, BlockModelDispatcher.loadDataModel("stardew:block/log/apple")));
         dispatcher.addDispatch(new BlockModelGenericAxis<>(StardewBlocks.LOG_APPLE_GOLDEN, BlockModelDispatcher.loadDataModel("stardew:block/log/apple_golden")));
 
-        dispatcher.addDispatch(new BlockModelGenericLeaves<>(StardewBlocks.LEAVES_APPLE, "stardew:block/leaves/apple/"));
-        dispatcher.addDispatch(new BlockModelGenericLeaves<>(StardewBlocks.LEAVES_APPLE_GOLDEN, "stardew:block/leaves/apple_golden/"));
+        dispatcher.addDispatch(new BlockModelGenericLeaves<>(StardewBlocks.LEAVES_APPLE, "stardew:block/leaves/apple/base"));
+        dispatcher.addDispatch(new BlockModelGenericLeaves<>(StardewBlocks.LEAVES_APPLE_GOLDEN, "stardew:block/leaves/apple_golden/base"));
 
         String apple = "stardew:block/leaves/apple/";
         dispatcher.addDispatch(StardewBlocks.LEAVES_APPLE_FLOWERING,

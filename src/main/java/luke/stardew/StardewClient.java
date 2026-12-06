@@ -13,9 +13,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.achievements.data.AchievementPages;
 import net.minecraft.client.gui.guidebook.mobs.MobInfoRegistry;
-import net.minecraft.client.gui.hud.component.ComponentAnchor;
-import net.minecraft.client.gui.hud.component.HudComponents;
-import net.minecraft.client.gui.hud.component.layout.LayoutSnap;
 import net.minecraft.client.render.particle.Particle;
 import net.minecraft.client.render.particle.ParticleEntry;
 import net.minecraft.client.render.texture.stitcher.TextureRegistry;
@@ -75,10 +72,11 @@ public class StardewClient implements ClientModInitializer{
 
     public static void afterClientStart() {
 //        StardewClient.initAchievementsPage();
+        StardewOptions.init();
         MobInfoRegistry.register(MobDuck.class, "guidebook.section.mob.stardew.duck.name", "guidebook.section.mob.stardew.duck.desc",
             4, 10, new MobInfoRegistry.MobDrop[]{new MobInfoRegistry.MobDrop(new ItemStack(Items.FEATHER_CHICKEN), 1.0f, 0, 1)});
 
-        MobInfoRegistry.register(MobGoat.class, "guidebook.section.mob.goat.name", "guidebook.section.mob.stardew.goat.desc",
+        MobInfoRegistry.register(MobGoat.class, "guidebook.section.mob.stardew.goat.name", "guidebook.section.mob.stardew.goat.desc",
             10, 10, new MobInfoRegistry.MobDrop[]{new MobInfoRegistry.MobDrop(new ItemStack(Items.LEATHER), 1.0f, 0, 2), new MobInfoRegistry.MobDrop(new ItemStack(Blocks.WOOL), 1.0f, 1, 2)});
     }
 
