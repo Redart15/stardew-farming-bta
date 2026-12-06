@@ -218,3 +218,6 @@ item.stardew.food.apple.pie.slice.desc=Un morceau parfait de pâtisserie sucrée
 item.stick.desc=Trouvé à l'extrémité d'une branche. Elle permet de fabriquer divers objets ou de servir de treillis pour les terres agricoles.
 
 stardew.ingredients=Ingrédients
+
+item.stardew.metadata_stick.name=Bâton de métadonnées
+item.stardew.metadata_stick.desc=Parcourez les métadonnées d'un bloc.

@@ -163,3 +163,6 @@ item.stardew.food.coffee.large.name=Steel Bucket of Coffee
 item.stardew.food.coffee.large.desc=A healthy amount of a delicious brew. You feel like you could have a few more.
 item.stardew.food.coffee.skyroot.name=Skyroot Bucket of Coffee
 item.stardew.food.coffee.skyroot.desc=A sweet brew that gives you a brief boost of speed!
+
+item.stardew.metadata_stick.name=Metadata Stick
+item.stardew.metadata_stick.desc=Cycle through metadata of a block.
