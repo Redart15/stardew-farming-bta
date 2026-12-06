@@ -5,6 +5,7 @@ import net.minecraft.core.block.Blocks;
 import net.minecraft.core.item.*;
 import net.minecraft.core.item.material.ToolMaterial;
 import net.minecraft.core.item.tag.ItemTags;
+import net.minecraft.core.util.collection.NamespaceID;
 import turniplabs.halplibe.helper.ItemBuilder;
 import turniplabs.halplibe.helper.creativeInventory.CreativeInventoryCategory;
 import turniplabs.halplibe.helper.creativeInventory.CreativeInventoryPlacement;
@@ -120,6 +121,8 @@ public class StardewItems {
     public static Item FOOD_APPLE_PIE;
     public static Item FOOD_APPLE_PIE_SLICE;
 
+    public static Item METADATA_STICK;
+
     private static boolean hasInit = false;
 
     public static void init() {
@@ -134,6 +137,10 @@ public class StardewItems {
     }
 
     public static void initializeItems() {
+
+        METADATA_STICK = new ItemMetadataStick("metadata_stick", itemNSID("metadata_stick"), 25000)
+            .withTags(ItemTags.PREVENT_CREATIVE_MINING, ItemTags.NOT_IN_CREATIVE_MENU)
+            .setMaxStackSize(1);
 
         ItemBuilder seeds = new ItemBuilder(MOD_ID)
             .setCreativeInventoryPlacement(new CreativeInventoryPlacement.After(() -> Items.SEEDS_WHEAT))

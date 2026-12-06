@@ -72,7 +72,6 @@ public class StardewClient implements ClientModInitializer{
 
     public static void afterClientStart() {
 //        StardewClient.initAchievementsPage();
-        StardewOptions.init();
         MobInfoRegistry.register(MobDuck.class, "guidebook.section.mob.stardew.duck.name", "guidebook.section.mob.stardew.duck.desc",
             4, 10, new MobInfoRegistry.MobDrop[]{new MobInfoRegistry.MobDrop(new ItemStack(Items.FEATHER_CHICKEN), 1.0f, 0, 1)});
 
