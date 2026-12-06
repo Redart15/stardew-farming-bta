@@ -53,7 +53,7 @@ public class BlockLogicCropsCauliflower extends BlockLogicCropBase implements IB
     public void updateTick(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Random rand, boolean isRandomTick) {
         this.checkUp(world, tilePos, rand);
         Season current = world.getSeasonManager().getCurrentSeason();
-        if (world.getBlockLightValue(new TilePos(tilePos.x(), tilePos.y() + 1, tilePos.z())) >= 9 && season.contains(current)) {
+        if (world.getBlockLightValue(new TilePos(tilePos.x(), tilePos.y() + 1, tilePos.z())) >= 9 && this.canGrowInSeason(world, current)) {
             int meta = world.getBlockData(tilePos);
             if (meta < 6) {
                 float f = this.getGrowthRate(world, tilePos);

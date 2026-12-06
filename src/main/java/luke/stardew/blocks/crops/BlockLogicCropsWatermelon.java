@@ -54,7 +54,7 @@ public class BlockLogicCropsWatermelon extends BlockLogicCropBase implements IBo
         this.checkUp(world, tilePos, rand);
         Season current = world.getSeasonManager().getCurrentSeason();
 
-        if (world.getBlockLightValue(tilePos.up(new TilePos())) >= 9 && season.contains(current)) {
+        if (world.getBlockLightValue(tilePos.up(new TilePos())) >= 9 && this.canGrowInSeason(world, current)) {
             int meta = world.getBlockData(tilePos);
             if (meta < 6) {
                 float f = this.getGrowthRate(world, tilePos);

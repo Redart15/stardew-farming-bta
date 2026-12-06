@@ -9,6 +9,8 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Global;
 import net.minecraft.core.block.material.MaterialColor;
 import net.minecraft.core.crafting.LookupFuelFurnace;
+import net.minecraft.core.data.gamerule.GameRuleBoolean;
+import net.minecraft.core.data.gamerule.GameRules;
 import net.minecraft.core.net.entity.NetEntityHandler;
 import net.minecraft.core.sound.SoundTypes;
 import org.slf4j.Logger;
@@ -33,6 +35,8 @@ public class StardewMod implements ModInitializer{
 
     public static IntAttribute TWEAK_SPEED_ATTRIBUTE = (IntAttribute) new IntAttribute("attribute.stardew.tweak_speed", 0).setAsDefault();
     public static Effect TWEAKED_ON_COFFEE_EFFECT;
+
+    public static GameRuleBoolean growAllSeason = GameRules.register(new GameRuleBoolean("stardew:allSeasons", "gamerule.stardew.allSeasons", false));
 
     @Override
     public void onInitialize() {

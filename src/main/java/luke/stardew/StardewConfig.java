@@ -11,17 +11,11 @@ import static luke.stardew.StardewMod.MOD_ID;
 
 public class StardewConfig {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-
     private static TomlConfigHandler cfg;
-
     public static final Object CONFIGURATION_LOCK = new Object();
-
-
     public static final String GeneralCategory = "General";
-
     private static int BLOCK_ID_STARTING_FROM = 6000;
     private static int ITEM_ID_STARTING_FROM = 22000;
-
     public static int currentBlockID;
     public static int currentItemID;
 

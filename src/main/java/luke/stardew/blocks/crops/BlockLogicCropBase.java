@@ -1,5 +1,6 @@
 package luke.stardew.blocks.crops;
 
+import luke.stardew.StardewMod;
 import luke.stardew.misc.ranges.NormalRange;
 import luke.stardew.misc.ranges.Range;
 import net.minecraft.core.block.Block;
@@ -136,7 +137,7 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
     public void updateTick(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Random rand, boolean isRandomTick) {
         this.checkUp(world, tilePos, rand);
         Season current = world.getSeasonManager().getCurrentSeason();
-        if (world.getBlockLightValue(tilePos.up(new TilePos())) >= 9 && season.contains(current)) {
+        if (world.getBlockLightValue(tilePos.up(new TilePos())) >= 9 && this.canGrowInSeason(world, current)) {
             int meta = world.getBlockData(tilePos);
             if (meta < this.maxGrowth) {
                 float growthRate = this.getGrowthRate(world, tilePos);
@@ -145,7 +146,10 @@ public class BlockLogicCropBase extends BlockLogicFlower implements IBonemealabl
                 }
             }
         }
+    }
 
+    protected boolean canGrowInSeason(World world, Season season){
+        return world.getGameRuleValue(StardewMod.growAllSeason) || this.season.contains(season);
     }
 
     protected final void checkUp(@NotNull World world, @NotNull TilePosc tilePos, @NotNull Random rand) {
