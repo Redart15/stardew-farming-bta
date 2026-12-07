@@ -111,7 +111,6 @@ public class StardewModels {
     }
 
     public static void initItemModels(ItemModelDispatcher dispatcher) {
-        dispatcher.addDispatch(new ItemModelStandard(StardewItems.METADATA_STICK));
 
         dispatcher.addDispatch(new ItemModelStandard(StardewItems.BUSH));
 
