@@ -107,7 +107,7 @@ public class StardewModels {
     }
 
     private static @NotNull String getCropModelPath(String oldPath, MODEL_TYPE type) {
-        return "stardew:block/crops/" + oldPath + "/" + type.name();
+        return "stardew:block/crops/" + oldPath + "/" + type.name().toLowerCase();
     }
 
     public static void initItemModels(ItemModelDispatcher dispatcher) {
