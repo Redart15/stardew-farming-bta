@@ -27,7 +27,11 @@ public abstract class TileEntityFurnaceMixin {
             && itemStack.getItem().equals(StardewItems.CHEESE)
         ) {
             bucket.stackSize++;
-            ItemBucket.setState(bucket, ItemBucket.STATE_EMPTY);
+            int charges = ItemBucket.getCharges(bucket);
+            if(charges <= 1){
+                ItemBucket.setState(bucket, ItemBucket.STATE_EMPTY);
+            }
+            ItemBucket.setCharges(bucket, charges - 1);
             return;
         }
 
