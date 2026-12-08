@@ -1,6 +1,6 @@
 
 {
-    "parent": "minecraft:block/cross",
+    "parent": "stardew:block/cross",
 
     "textures": {
         "cross": "stardew:block/crops_grape/stage5_bottom"
